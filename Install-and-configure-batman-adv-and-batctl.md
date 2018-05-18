@@ -19,7 +19,6 @@ Internal wlan0 will be used for the adhoc network.
 ## Batman meshnode without bridge (normal easy)
 ### Create startup script
 
-
 In your default user folder `/home/pi` create a file for the script:
 `sudo nano batsetup-rpi.sh`:
 
@@ -62,3 +61,15 @@ Change the `/etc/rc.local`file which will be executed at boot. Add the following
 exit 0
 ```
 
+### Deny wlan0 interface to be able to use it as adhoc interface with the script above
+
+Add this line at the end of the file `sudo nano /etc/dhcpcd.conf`:
+
+`sudo nano /etc/dhcpcd.conf`
+
+```
+.
+. something else is here
+.
+denyinterfaces wlan0
+```
