@@ -1,3 +1,6 @@
+# https://github.com/larshesel/vernemq
+## Install and configure Vernemq
+
 I have created a script to install vernemq on a raspberrypi
 The script also installs some important packages including erlang which is used by vernemq.
 
@@ -11,3 +14,26 @@ On my RaspberryPi Zero W it took XX minutes.
 The RaspberryPi 3 B+ took XX minutes.
 This also depends on your internet connection speed. But most of the time takes the compiling of erlang.
 
+## Ulimit Warning
+
+`sudo nano /etc/security/limits.conf`
+Add the following lines:
+
+```
+*               soft     nofile          65536
+*               hard     nofile          65536
+```
+
+## Export path for global command
+`echo "export PATH=$PATH:/home/pi/vernemq/_build/rpi32/rel/vernemq/bin" >> ~/.bashrc`
+
+You have to exit and ssh login again to let it take effect.
+
+## Testing
+
+vernemq start - start broker
+vernemq stop - stop broker
+vernemq console - start broker in console mode
+q(). - close console
+
+vernemq ping - echos `pong` when broker is running
