@@ -48,7 +48,7 @@ The adhoc range is `2.0.0.<X>`(you later do not use it normally).
 The batman range is `1.0.0.<X>` (these are the ips you use to talk to your devices in the batman network).
 
 ### Start the script after boot:
-Change the `/etc/rc.local`file which will be executed at boot.
+Change the `/etc/rc.local`file which will be executed at boot.  
 Add the following line **before** `exit 0`:
 
 `/home/pi/batsetup-rpi.sh &`
