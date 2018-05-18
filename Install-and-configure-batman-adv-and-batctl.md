@@ -169,3 +169,7 @@ For internet access just share your internet connection:
 * dynamic ip adresses without central dhcp server. some solutions:
     * `sudo avahi-autoipd bat0`
     * Kubernetes
+
+## Some of the sources
+* [B.A.T.M.A.N. Advanced quick start guide](https://www.open-mesh.org/projects/batman-adv/wiki/Quick-start-guide)
+* [github/amroczeK/tribes-mesh-network](https://github.com/amroczeK/tribes-mesh-network/blob/master/b.a.t.m.a.n-adv.md)
