@@ -149,15 +149,15 @@ denyinterfaces eth0
 ```
 
 ## All done -> reboot
-Just reboot your device and hope that everything works as expected. ;)
+Just reboot your device and hope that everything works as expected. ;)  
 Now you cannot you your wifi in your normal local router home network. So you have to ssh connect different to your device or use a monitor.
 
 The raspberrypi 3 can be connect via lan cable eth0 to your home network.  
 The raspberrypi zero can even connect to your computer via usb. Then you can ssh via usb to your raspberrypi zero and even share the internet of your computer.
 
-Here is an easy video tutorial for the usb ssh raspberrypi zero configuration:
+Here is an easy video tutorial for the usb ssh raspberrypi zero configuration:  
 [YouTube Tutorial SSH over usb0](https://youtu.be/xj3MPmJhAPU)
 
-For internet access just share your internet connection:
+For internet access just share your internet connection:  
 [Windows Internet Sharing](https://pixel.red/guide/sharing-internet-raspberry-pi-via-usb/)  
 [macOS Internet Sharing](https://youtu.be/T0QqNkbACrA) 
