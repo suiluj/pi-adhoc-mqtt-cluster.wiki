@@ -1,4 +1,3 @@
-# https://github.com/larshesel/vernemq
 ## Install and configure Vernemq
 
 I have created a script to install vernemq on a raspberrypi
