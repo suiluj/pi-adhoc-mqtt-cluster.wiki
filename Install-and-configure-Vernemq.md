@@ -44,3 +44,5 @@ You have to exit and ssh login again to let it take effect.
 **q().** - close console
 
 **vernemq ping** - echos `pong` when broker is running
+
+## Further configuration tutorial in the making ;)
