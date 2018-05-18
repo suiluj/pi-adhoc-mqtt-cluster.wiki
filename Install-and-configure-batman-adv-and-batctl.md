@@ -1,4 +1,4 @@
-## Install and configure batman-adv and batctl
+# Install and configure batman-adv and batctl
 
 I have created a script to install the newest version (at this time 2018.1) of batman-adv and batctl on a raspberrypi.
 The script also installs some important packages for compiling the module.
@@ -13,13 +13,17 @@ On my RaspberryPi Zero W it took XX minutes.
 The RaspberryPi 3 B+ took XX minutes.
 This also depends on your internet connection speed.
 
-## Configure batman, the adhoc interfaces and optional network bridges at startup
-### Batman meshnode
-For a "normal" meshnode without any special bridges. Internal wlan0 will be used for the adhoc network:
+# Configure batman, the adhoc interfaces and optional network bridges at startup
+Internal wlan0 will be used for the adhoc network.
 
-In your default user folder `/home/pi`:
+## Batman meshnode without bridge (normal easy)
+### Create startup script
+
+
+In your default user folder `/home/pi` create a file for the script:
 `sudo nano batsetup-rpi.sh`:
-**Do not forget to replace the bracket terms!**
+
+**Do not forget to replace the bracket terms! There are no duplicate IPs allowed and all nodes need to have the same network name and password.**
 ```
 iw wlan0 set type ibss
 ip link set wlan0 up
@@ -38,5 +42,23 @@ ip link set up dev bat0
 
 ip addr add 1.0.0.<X>/24 dev bat0 # replace <X> with number (1-255)
 
-batctl gw_mode client # optional works without too
+batctl gw_mode client # optional if there is a gateway in your network seems to work without too
 ```
+
+The adhoc range is `2.0.0.<X>`(you later do not use it normally).
+The batman range is `1.0.0.<X>` (these are the ips you use to talk to your devices in the batman network).
+
+### Start the script after boot:
+Change the `/etc/rc.local`file which will be executed at boot. Add the following line **before** `exit 0`:
+
+`/home/pi/batsetup-rpi.sh &`
+
+`sudo nano /etc/rc.local`:
+```
+.
+. something else is here
+.
+/home/pi/batsetup-rpi.sh &
+exit 0
+```
+
