@@ -172,7 +172,7 @@ For internet access just share your internet connection:
 
 ## Some of the sources
 **Important note:**  
-The tutorials work on older Raspbian versions and mostly not on the new one due to some changes with the network commands and interfaces.  
+These following sources/tutorials work on older Raspbian versions and mostly not on the new one due to some changes with the network commands and interfaces.  
 * [B.A.T.M.A.N. Advanced quick start guide](https://www.open-mesh.org/projects/batman-adv/wiki/Quick-start-guide)
 * [github/amroczeK/tribes-mesh-network](https://github.com/amroczeK/tribes-mesh-network/blob/master/b.a.t.m.a.n-adv.md)
 * [Reddit: How To Configure batman-adv on the Raspberry Pi 3](https://www.reddit.com/r/darknetplan/comments/68s6jp/how_to_configure_batmanadv_on_the_raspberry_pi_3/)
