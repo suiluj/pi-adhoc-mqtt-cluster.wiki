@@ -9,7 +9,7 @@ Just run the following command in your raspberrypi home folder:
 
 This procedure takes a lot of time. Because of the `time` at the beginning of the command you get the execution time after it has finished.
 
-On my RaspberryPi Zero W it took 98m38.243s (about 1.5 hours).
+On a RaspberryPi Zero W it took 98m38.243s (about 1.5 hours).
 
 The RaspberryPi 3 B+ took XX minutes (a lot faster than the raspberrypi zero).
 
