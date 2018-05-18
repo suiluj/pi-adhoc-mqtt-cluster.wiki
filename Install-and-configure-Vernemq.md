@@ -16,6 +16,7 @@ The RaspberryPi 3 B+ took XX minutes.
 This also depends on your internet connection speed. But most of the time takes the compiling of erlang.
 
 ## Ulimit Warning
+[Vernemq ulimit tutorial](https://vernemq.com/docs/misc/change-open-file-limits.html)
 
 `sudo nano /etc/security/limits.conf`
 
@@ -32,10 +33,14 @@ Add the following lines:
 You have to exit and ssh login again to let it take effect.
 
 ## Testing
+[Vernemq start tutorial](https://vernemq.com/docs/getting-started/)
 
 vernemq start - start broker
+
 vernemq stop - stop broker
+
 vernemq console - start broker in console mode
+
 q(). - close console
 
 vernemq ping - echos `pong` when broker is running
