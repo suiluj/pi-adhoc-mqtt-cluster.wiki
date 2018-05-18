@@ -46,3 +46,7 @@ You have to exit and ssh login again to let it take effect.
 **vernemq ping** - echos `pong` when broker is running
 
 ## Further configuration tutorial in the making ;)
+
+## Some of the sources
+* [For compiling erlang: Install the EMQ broker (also known as emqttd) on the Raspberry Pi (raspbian)](http://www.xappsoftware.com/wordpress/2017/02/28/install-the-emq-broker-also-known-as-emqttd-on-the-raspberry-pi-raspbian/)
+* [vernemq rpi32 branch of larshesel](https://github.com/erlio/vernemq/issues/89#issuecomment-374119333)
