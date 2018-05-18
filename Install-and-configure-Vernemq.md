@@ -9,9 +9,9 @@ Just run the following command in your raspberrypi home folder:
 
 This procedure takes a lot of time. Because of the `time` at the beginning of the command you get the execution time after it has finished.
 
-On my RaspberryPi Zero W it took XX minutes.
+On my RaspberryPi Zero W it took 98m38.243s (about 1.5 hours).
 
-The RaspberryPi 3 B+ took XX minutes.
+The RaspberryPi 3 B+ took XX minutes (a lot faster than the raspberrypi zero).
 
 This also depends on your internet connection speed. But most of the time takes the compiling of erlang.
 
@@ -35,12 +35,12 @@ You have to exit and ssh login again to let it take effect.
 ## Testing
 [Vernemq start tutorial](https://vernemq.com/docs/getting-started/)
 
-vernemq start - start broker
+**vernemq start** - start broker
 
-vernemq stop - stop broker
+**vernemq stop** - stop broker
 
-vernemq console - start broker in console mode
+**vernemq console** - start broker in console mode
 
-q(). - close console
+**q().** - close console
 
-vernemq ping - echos `pong` when broker is running
+**vernemq ping** - echos `pong` when broker is running
