@@ -161,3 +161,11 @@ Here is an easy video tutorial for the usb ssh raspberrypi zero configuration:
 For internet access just share your internet connection:  
 [Windows Internet Sharing](https://pixel.red/guide/sharing-internet-raspberry-pi-via-usb/)  
 [macOS Internet Sharing](https://youtu.be/T0QqNkbACrA) 
+
+
+## Things to improve (Your ideas are welcome! ;) )
+* adhoc network uses only wep security which is bad.
+        * I read that `wpa_supplicant` is able to create adhoc networks with wpa security but i was not able to successfully configure it. (wpa_supplicant was not able to change the interface in `ibss (adhoc)` mode
+* dynamic ip adresses without central dhcp server. some solutions:
+        * `sudo avahi-autoipd bat0`
+        * Kubernetes
