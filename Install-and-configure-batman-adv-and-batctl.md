@@ -165,8 +165,7 @@ For internet access just share your internet connection:
 
 ## Things to improve (Your ideas are welcome! ;) )
 * internet sharing over bridge ssl/https does not work
-    * something with nat iptables should work but i was not able to configure it  
-(Please help 👍)
+    * i found the right configuration (see sources), will update my manual
 * adhoc network uses only wep security which is bad and outdated.
     * I read that `wpa_supplicant` is able to create adhoc networks with wpa security but i was not able to successfully configure it. (wpa_supplicant was not able to change the interface in `ibss (adhoc)` mode
 * dynamic ip adresses without central dhcp server. some solutions:
