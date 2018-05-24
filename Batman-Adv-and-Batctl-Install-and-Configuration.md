@@ -1,4 +1,4 @@
-# Install and configure batman-adv and batctl
+# Batman-Adv and Batctl Install and Configuration
 
 I have created a script to install the newest version (at this time 2018.1) of batman-adv and batctl on a raspberrypi.
 The script also installs some important packages for compiling the module.
