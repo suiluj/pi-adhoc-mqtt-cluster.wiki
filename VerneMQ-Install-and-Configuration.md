@@ -1,4 +1,4 @@
-## Install and configure Vernemq
+## VerneMQ Install and Configuration
 
 I have created a script to install vernemq on a raspberrypi
 The script also installs some important packages including erlang which is used by vernemq.
