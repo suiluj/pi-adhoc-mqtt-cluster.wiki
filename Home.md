@@ -2,6 +2,6 @@ Welcome to the pi-adhoc-mqtt-cluster wiki!
 
 Links to different parts:
 
-[Install and configure batman-adv and batctl](https://github.com/suiluj/pi-adhoc-mqtt-cluster/wiki/Install-and-configure-batman-adv-and-batctl)
+[Batman-adv and Batctl](https://github.com/suiluj/pi-adhoc-mqtt-cluster/wiki/Batman-Adv-and-Batctl)
 
-[Install and configure VerneMQ](https://github.com/suiluj/pi-adhoc-mqtt-cluster/wiki/Install-and-configure-Vernemq)
+[VerneMQ](https://github.com/suiluj/pi-adhoc-mqtt-cluster/wiki/VerneMQ)
