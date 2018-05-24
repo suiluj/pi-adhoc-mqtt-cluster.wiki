@@ -185,6 +185,7 @@ dhcp-option=3,1.0.0.1
 
 
 ## Start the script after boot:
+
 Change the `/etc/rc.local`file which will be executed at boot.  
 Add the following line **before** `exit 0`:
 

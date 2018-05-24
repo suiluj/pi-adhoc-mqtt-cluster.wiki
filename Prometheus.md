@@ -1,1 +1,58 @@
 # Prometheus Install and Configuration
+
+## Installation
+
+Get to your homefolder if not already (`cd ~`)).  
+
+Get the newest release for armv7 from [this github release page (Link)](https://github.com/prometheus/prometheus/releases)  
+At the moment of writing this is [prometheus-2.2.1.linux-armv7.tar.gz](https://github.com/prometheus/prometheus/releases/download/v2.2.1/prometheus-2.2.1.linux-armv7.tar.gz)
+
+For downloading just do:
+```
+wget https://github.com/prometheus/prometheus/releases/download/v2.2.1/prometheus-2.2.1.linux-armv7.tar.gz
+```
+
+Extract and remove archive:
+```
+tar xvfz prometheus-*.tar.gz
+rm prometheus-*.tar.gz
+```
+
+Change the configuration for adding VerneMQ metrics:
+```
+cd prometheus-*
+nano prometheus.yml
+```
+
+Add the following so last lines of the file look like this:
+```
+.
+. something else before
+.
+# A scrape configuration containing exactly one endpoint to scrape:
+# Here it's Prometheus itself.
+scrape_configs:
+  # The job name is added as a label `job=<job_name>` to any timeseries scraped from this config.
+  - job_name: 'prometheus'
+
+    # metrics_path defaults to '/metrics'
+    # scheme defaults to 'http'.
+
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # The new job for VerneMQ metrics
+  - job_name: 'vernemq'
+    scrape_interval: 5s
+    scrape_timeout: 5s
+    static_configs:
+      - targets: ['localhost:8888']
+```
+
+
+
+## Further configuration tutorial in the making ;)
+
+## Some of the sources
+* [Prometheus - GETTING STARTED](https://prometheus.io/docs/prometheus/latest/getting_started/)
+* [VerneMQ Cluster Scrape Config](https://vernemq.com/docs/monitoring/prometheus.html)
