@@ -47,9 +47,47 @@ You have to exit and ssh login again to let it take effect.
 
 **vernemq ping** - echos `pong` when broker is running
 
+
+## Autostart with systemd
+
+Create a systemd service to autstart and restart vernemq:
+
+`sudo nano /etc/systemd/system/vernemq.service`
+```
+[Unit]
+Description=Runner for VerneMQ
+After=network.target
+
+[Service]
+WorkingDirectory=/home/pi/vernemq/_build/rpi32/rel/vernemq/bin/
+ExecStart=/home/pi/vernemq/_build/rpi32/rel/vernemq/bin/vernemq start
+ExecStop=/home/pi/vernemq/_build/rpi32/rel/vernemq/bin/vernemq stop
+User=pi
+Type=forking
+Restart=always
+RestartSec=45
+LimitNOFILE=300000
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Afterwards run the following commands:
+```
+sudo systemctl daemon-reload
+sudo systemctl enable vernemq.service
+sudo systemctl start vernemq.service
+```
+
+Starting the vernemq broker takes a little time (especially on a pi zero) but there should be no errors.  
+You can check the status with `sudo systemctl status vernemq`  
+or with `vernemq ping`
+
+
 ## Further configuration tutorial in the making ;)
 
 ## Some of the sources
 * [For compiling erlang: Install the EMQ broker (also known as emqttd) on the Raspberry Pi (raspbian)](http://www.xappsoftware.com/wordpress/2017/02/28/install-the-emq-broker-also-known-as-emqttd-on-the-raspberry-pi-raspbian/)
 * [vernemq rpi32 branch of larshesel](https://github.com/erlio/vernemq/issues/89#issuecomment-374119333)
 * [VerneMQ Documentation](https://vernemq.com/docs/)
+* [Running VerneMQ as a systemd service](https://github.com/erlio/vernemq/wiki/Running-VerneMQ-as-a-systemd-service)
