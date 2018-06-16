@@ -49,6 +49,21 @@ scrape_configs:
       - targets: ['localhost:8888']
 ```
 
+## Simple Autostart with crontab
+
+`crontab -e`
+
+Add this line (perhaps you have to change the path because of the newer version):
+```
+@reboot /home/pi/prometheus-2.2.1.linux-armv7/prometheus --storage.tsdb.retention=1d --web.enable-lifecycle --config.file=/home/pi/prometheus-2.2.1.linux-armv7/prometheus.yml >/dev/null 2>&1
+```
+
+## Reload config without complete restart
+
+```
+curl -X POST http://localhost:9090/-/reload
+```
+Note that as of Prometheus 2.0, the --web.enable-lifecycle command line flag must be passed for HTTP reloading to work.
 
 
 ## Further configuration tutorial in the making ;)
@@ -56,3 +71,4 @@ scrape_configs:
 ## Some of the sources
 * [Prometheus - GETTING STARTED](https://prometheus.io/docs/prometheus/latest/getting_started/)
 * [VerneMQ Cluster Scrape Config](https://vernemq.com/docs/monitoring/prometheus.html)
+* [Reloading Prometheus’ Configuration](https://www.robustperception.io/reloading-prometheus-configuration/)
