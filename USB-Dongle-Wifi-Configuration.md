@@ -1,3 +1,7 @@
+# USB Dongle Wifi Configuration
+
+## Intro
+
 Since we are using the internal wifi of the rasperry pi for the adhoc network we are not able to connect to an additional wifi network as internet gateway with the same card.
 
 Prove:
@@ -37,6 +41,8 @@ phy#0
 		txpower 31.00 dBm
 ```
 So in my case `wlan0` is still the adhoc interface and `wlan1` is the new usb wifi interface which we will use to connect to a wifi network to use it as internet gateway.  
+
+## Wifi Configuraiton
 
 Just create a wifi configuration:  
 `sudo nano /etc/wpa_supplicant/wpa_supplicant.conf`:
@@ -81,10 +87,9 @@ sudo wpa_supplicant -i wlan1 -D wext -c /etc/wpa_supplicant/wpa_supplicant.conf 
 ```
 
 
-If there are no problem you can 
+## Startup script with routing
 
-
-Little change at the end of your script for the iptables routing (replace the lancabel `eth0` with `wlan1`):
+A little change at the end of your script for the iptables routing (replace the lancabel `eth0` with `wlan1`):
 
 In your default user folder `/home/pi` create a file for the script:
 `sudo nano batsetup-rpi.sh`:
@@ -114,8 +119,26 @@ iptables -A FORWARD -i wlan1 -o bat0 -m conntrack --ctstate RELATED,ESTABLISHED 
 iptables -A FORWARD -i bat0 -o wlan1 -j ACCEPT
 ```
 
-[Go back to the gateway manual (Link)](https://github.com/suiluj/pi-adhoc-mqtt-cluster/wiki/Batman-Adv-and-Batctl#option-3-batman-meshnode-with-internet-gateway)
+[Go back to the gateway tutorial (Link)](https://github.com/suiluj/pi-adhoc-mqtt-cluster/wiki/Batman-Adv-and-Batctl#option-3-batman-meshnode-with-internet-gateway)
 
+
+## Follow up idea
+
+Being a wifi client and creating a hotspot is no problem for most wifi modules.
+
+Just check you cards capabilities with the `iw list` again:
+At the end it says the following in my case:
+```
+valid interface combinations:
+		 * #{ managed, P2P-client } <= 2, #{ AP, mesh point, P2P-GO } <= 2,
+		   total <= 2, #channels <= 1
+```
+The `valid interface combinations` section is at the end of the output.  
+Just be sure to read the one of the `phy1` section!  
+The command lists the info of all connected wifi cards.
+
+
+[This is a link to a wifi client + ap/hotspot tutorial](https://github.com/peebles/rpi3-wifi-station-ap-stretch)
 
 
 ## Some of the sources
