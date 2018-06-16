@@ -108,7 +108,7 @@ batctl gw_mode server
 # Set Gateway IP
 ip addr add 1.0.0.1/24 broadcast 1.0.0.255 dev bat0 # no duplicate IPs allowed when having multiple gateways
 
-# This sets up routing between the mesh network (bat0) and the internet network (eth0)
+# This sets up routing between the mesh network (bat0) and the internet wifi network (wlan1)
 iptables -t nat -A POSTROUTING -o wlan1 -j MASQUERADE
 iptables -A FORWARD -i wlan1 -o bat0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
 iptables -A FORWARD -i bat0 -o wlan1 -j ACCEPT
