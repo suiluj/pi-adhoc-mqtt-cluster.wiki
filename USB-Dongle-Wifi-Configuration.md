@@ -15,7 +15,8 @@ valid interface combinations:
 ```
 
 Because of that we have to use an external wifi usb card.  
-You can check if it has connected successfully to your raspberry pi by using the command `iw dev`:
+You can check if it has connected successfully to your raspberry pi   
+by using the command `iw dev`:
 ```
 phy#1
 	Interface wlan1
