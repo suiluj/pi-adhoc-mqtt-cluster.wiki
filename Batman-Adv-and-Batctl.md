@@ -111,8 +111,10 @@ Go to **"Start the script after boot"**.
 
 ## Option 3: Batman meshnode with internet gateway
 ### Create startup script
-**wlan0** - used again for the adhoc network
-**eth0** (the cable) is connected to another network with internet and used as gateway for the meshnodes to have internet access
+**wlan0** - used again for the adhoc network  
+**eth0** (the cable) is connected to another network with internet and used as gateway for the meshnodes to have internet access  
+
+[**Alternative configuration: Additional usb wifi dongle as internet gateway network (Click here)**](https://github.com/suiluj/pi-adhoc-mqtt-cluster/wiki/USB-Dongle-Wifi-Configuration)
 
 In your default user folder `/home/pi` create a file for the script:
 `sudo nano batsetup-rpi.sh`:
