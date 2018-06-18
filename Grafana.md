@@ -1,30 +1,29 @@
 # Grafana Install and Configuration
 
-## Old text still Installation
+## Unofficial packages for raspberrypi
 
-Get to your homefolder if not already (`cd ~`)).  
+There are no official packages for arm yet. But somebody creates packages for raspberry pi.
 
-Get the newest release for armv7 from [this github release page (Link)](https://github.com/prometheus/prometheus/releases)  
-At the moment of writing this is [prometheus-2.2.1.linux-armv7.tar.gz](https://github.com/prometheus/prometheus/releases/download/v2.2.1/prometheus-2.2.1.linux-armv7.tar.gz)
+Download the latest release here: [(Open this link and copy url of the latest armhf.deb file)](https://github.com/fg2it/grafana-on-raspberry/releases)
 
-For downloading just do:
+Then:
 ```
-wget https://github.com/prometheus/prometheus/releases/download/v2.2.1/prometheus-2.2.1.linux-armv7.tar.gz
+sudo apt-get install adduser libfontconfig
+wget https://github.com/fg2it/grafana-on-raspberry/releases/download/v5.1.3/grafana_5.1.3_armhf.deb
+sudo dpkg -i grafana_5.1.3_armhf.deb
+sudo systemctl enable grafana-server 
+sudo systemctl start grafana-server
 ```
+(change version numbers if you have a newer version)  
+**Hint i got a small error at first, follow the instructions then.**
 
-Extract and remove archive:
-```
-tar xvfz prometheus-*.tar.gz
-rm prometheus-*.tar.gz
-```
+## Use Grafana
 
-Change the configuration for adding VerneMQ metrics:
-```
-cd prometheus-*
-nano prometheus.yml
-```
+Grafana listens to port 3000
 
-
+| default user   | admin |
+|----------------|-------|
+| default passwd | admin |
 
 ## Some of the sources
 **Important note:**  
