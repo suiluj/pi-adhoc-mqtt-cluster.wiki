@@ -174,7 +174,7 @@ no-dhcp-interface=eth0
 
 # IPv4-Adressbereich und Lease-Time
 dhcp-range=bat0,1.0.0.50,1.0.0.150,24h
-dhcp-range=ap0,10.3.141.50,10.3.141.255,12h
+dhcp-range=ap0,2.0.0.50,2.0.0.150,12h
 
 
 # DNS
@@ -182,7 +182,7 @@ dhcp-option=option:dns-server,8.8.8.8
 
 # Gateway
 dhcp-option=bat0,3,1.0.0.31
-dhcp-option=ap0,3,10.3.141.1
+dhcp-option=ap0,3,2.0.0.1
 ```
 
 `sudo nano batsetup-rpi.sh`:
@@ -195,7 +195,7 @@ dhcp-option=ap0,3,10.3.141.1
 ip addr add 1.0.0.31/24 broadcast 1.0.0.255 dev bat0
 
 # set ap ip
-ip addr add 10.3.141.1/24 broadcast 10.3.141.255 dev ap0
+ip addr add 2.0.0.1/24 broadcast 2.0.0.255 dev ap0
 
 # This sets up routing between the mesh network (bat0) and the internet wifi network (wlan1)
 iptables -t nat -A POSTROUTING -o wlan1 -j MASQUERADE
