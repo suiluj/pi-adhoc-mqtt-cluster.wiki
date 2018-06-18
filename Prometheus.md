@@ -49,6 +49,9 @@ scrape_configs:
       - targets: ['localhost:8888']
 ```
 
+**Hint:** I changed `targets: ['localhost:8888']` to port 8899 because chronograf uses port 8888. (You have to change the http listener in vernemq too!)
+
+
 ## Simple Autostart with crontab
 
 `crontab -e`

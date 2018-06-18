@@ -122,11 +122,11 @@ iptables -A FORWARD -i bat0 -o wlan1 -j ACCEPT
 [Go back to the gateway tutorial (Link)](https://github.com/suiluj/pi-adhoc-mqtt-cluster/wiki/Batman-Adv-and-Batctl#option-3-batman-meshnode-with-internet-gateway)
 
 
-## Follow up idea
+## Wifi client and hotspot at the same time with internet sharing
 
 Being a wifi client and creating a hotspot is no problem for most wifi modules.
 
-Just check you cards capabilities with the `iw list` again:
+Just check you cards capabilities with the `iw list` again.  
 At the end it says the following in my case:
 ```
 valid interface combinations:
@@ -140,9 +140,101 @@ The command lists the info of all connected wifi cards.
 
 [This is a link to a wifi client + ap/hotspot tutorial](https://github.com/peebles/rpi3-wifi-station-ap-stretch)
 
+I changed my configuration a little bit:
+
+```
+sudo apt-get install -y hostapd
+```
+
+`/etc/default/hostapd`:
+```
+DAEMON_CONF="/etc/hostapd/hostapd.conf"
+```
+
+
+`sudo nano /etc/dhcpcd.conf` (end of file):
+```
+# fallback to static profile on eth0
+#interface eth0
+#fallback static_eth0
+
+denyinterfaces wlan0
+#denyinterfaces eth0
+
+denyinterfaces ap0
+```
+
+`sudo nano /etc/dnsmasq.conf`:
+```
+# DHCP-Server aktiv für WLAN-Interface
+interface=bat0,ap0
+
+# DHCP-Server nicht aktiv für bestehendes Netzwerk
+no-dhcp-interface=eth0
+
+# IPv4-Adressbereich und Lease-Time
+dhcp-range=bat0,1.0.0.50,1.0.0.150,24h
+dhcp-range=ap0,10.3.141.50,10.3.141.255,12h
+
+
+# DNS
+dhcp-option=option:dns-server,8.8.8.8
+
+# Gateway
+dhcp-option=bat0,3,1.0.0.31
+dhcp-option=ap0,3,10.3.141.1
+```
+
+`sudo nano batsetup-rpi.sh`:
+```
+.
+. something else before (only changed end)
+.
+
+# Set Gateway IP
+ip addr add 1.0.0.31/24 broadcast 1.0.0.255 dev bat0
+
+# set ap ip
+ip addr add 10.3.141.1/24 broadcast 10.3.141.255 dev ap0
+
+# This sets up routing between the mesh network (bat0) and the internet wifi network (wlan1)
+iptables -t nat -A POSTROUTING -o wlan1 -j MASQUERADE
+iptables -A FORWARD -i wlan1 -o bat0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+iptables -A FORWARD -i bat0 -o wlan1 -j ACCEPT
+
+# additional This sets up routing between the hotspot network (ap0) and the internet wifi network (wlan1)
+iptables -A FORWARD -i wlan1 -o ap0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+iptables -A FORWARD -i ap0 -o wlan1 -j ACCEPT
+```
+
+`sudo nano /etc/hostapd/hostapd.conf`:
+```
+interface=ap0
+ssid=<ssid>
+hw_mode=g
+channel=6
+macaddr_acl=0
+auth_algs=1
+ignore_broadcast_ssid=0
+wpa=2
+wpa_passphrase=<wifipassword>
+wpa_key_mgmt=WPA-PSK
+wpa_pairwise=TKIP
+rsn_pairwise=CCMP
+```
+
+`sudo nano /etc/udev/rules.d/90-wireless.rules`:
+```
+SUBSYSTEM=="ieee80211", ACTION=="add|change", ATTR{macaddress}=="<macaddressofwlan1>", KERNEL=="phy1", \
+  RUN+="/sbin/iw phy phy1 interface add ap0 type __ap", \
+  RUN+="/bin/ip link set ap0 address <macaddressofwlan1butlastdigitoneuptobenotthesame>"
+```
+
+
 
 ## Some of the sources
 **Important note:**  
 Some of following sources/tutorials work on older Raspbian versions and not on the new one due to some changes with the network commands and interfaces.  
 * [ubuntuusers.de - wpa supplicant](https://wiki.ubuntuusers.de/WLAN/wpa_supplicant/)
 * [wpa_supplicant(8) - Linux man page](https://linux.die.net/man/8/wpa_supplicant)
+* [github/peebles/rpi3-wifi-station-ap-stretch](https://github.com/peebles/rpi3-wifi-station-ap-stretch)
