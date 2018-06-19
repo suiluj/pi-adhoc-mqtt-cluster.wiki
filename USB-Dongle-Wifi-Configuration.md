@@ -222,12 +222,13 @@ wpa_key_mgmt=WPA-PSK
 wpa_pairwise=TKIP
 rsn_pairwise=CCMP
 ```
+**Important note:** The channel has to be the same as the channel of the client wifi!
 
 `sudo nano /etc/udev/rules.d/90-wireless.rules`:
 ```
 SUBSYSTEM=="ieee80211", ACTION=="add|change", ATTR{macaddress}=="<macaddressofwlan1>", KERNEL=="phy1", \
-  RUN+="/sbin/iw phy phy1 interface add ap0 type __ap", \
-  RUN+="/bin/ip link set ap0 address <macaddressofwlan1butlastdigitoneuptobenotthesame>"
+	RUN+="/sbin/iw phy phy1 interface add ap0 type __ap", \
+	RUN+="/bin/ip link set ap0 address <macaddressofwlan1butlastdigitoneuptobenotthesame>"
 ```
 
 
