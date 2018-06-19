@@ -1,4 +1,10 @@
-Welcome to the pi-adhoc-mqtt-cluster wiki!
+# Welcome to the pi-adhoc-mqtt-cluster wiki!
+
+## PiPages for shortcuts to the different GUIs (when already installed):
+
+[**PiPages (Link)**](https://suiluj.github.io/pi-adhoc-mqtt-cluster/pipages/)
+
+## Links to the tutorials:
 
 Links to different parts:
 
