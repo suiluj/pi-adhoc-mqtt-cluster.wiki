@@ -245,6 +245,15 @@ CURRENTCHANNEL=$(iwlist wlan1 channel | grep "Current" | grep -o '[0-9]*'| tail 
 CONFIGCHANNEL=$(cat $CONFIG_FILE | grep "channel" | grep -o '[0-9]*'| tail -n 1)
 # echo "${CHANNELLINE}"
 
+APINTERFACESTATUS="$(cat /sys/class/net/ap0/operstate)"
+if [ "$APINTERFACESTATUS" != "up" ]
+then
+    echo "interface ap0 was not up - now setting up..."
+    sudo ip link set ap0 up
+else
+    echo "interface ap0 was already set up"
+fi
+
 
 if [ -n "$CURRENTCHANNEL" ]
 then
