@@ -285,7 +285,7 @@ User=pi
 Type=simple
 Restart=always
 TimeoutSec=100
-RestartSec=10
+RestartSec=120
 
 [Install]
 WantedBy=multi-user.target
