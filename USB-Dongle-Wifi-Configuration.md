@@ -266,6 +266,9 @@ fi
 
 ```
 
+Make the script executable:  
+`chmod u+x /home/pi/hostapd_change_channel.sh`
+
 
 Create a systemd service which starts the script at startup:
 
