@@ -262,7 +262,7 @@ then
         echo "Changing AP channel and restarting hostapd"
         REPLACEMENT_VALUE=$CURRENTCHANNEL
 
-        sed -i "s/\($TARGET_KEY *= *\).*/\1$REPLACEMENT_VALUE/" $CONFIG_FILE
+        sudo sed -i "s/\($TARGET_KEY *= *\).*/\1$REPLACEMENT_VALUE/" $CONFIG_FILE
 
         sudo systemctl restart hostapd.service
     else
