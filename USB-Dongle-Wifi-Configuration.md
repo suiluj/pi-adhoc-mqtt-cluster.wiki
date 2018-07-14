@@ -308,6 +308,7 @@ sudo systemctl start apchannelchange.service
 
 Now the script periodically checks the wifi channels every minute and even restarts the hotspot if the client wifi channel changes when the pi already was connected before.  
 (The wifi client is able to reconnect to changed wifi channels but the hotspot was not without this script.)
+**Update: The clients only sometimes reconnects to changed channel automatically. So this has to improve. But since wifi channel changes are very rare i will work on this later.
 
 
 ## Some of the sources
