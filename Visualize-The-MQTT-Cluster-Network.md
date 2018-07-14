@@ -50,6 +50,15 @@ echo "${VERNEMQNODENAME}" | sudo alfred -s 66
 
 ```
 
+<!-- Other things to send:
+
+timestamp - so device a additional info when the last alfred message was sent
+
+other... -->
+
+
+
+
 Make the script executable:  
 `chmod u+x /home/pi/sendtoalfred.sh`
 
