@@ -10,6 +10,6 @@ time sh -c "$(curl -sSL https://raw.githubusercontent.com/suiluj/pi-adhoc-mqtt-c
 
 This procedure takes some time. Because of the `time` at the beginning of the command you get the execution time after it has finished.
 
-On my RaspberryPi Zero W it took XX minutes.  
+On my RaspberryPi Zero W it took about 7 minutes.  
 The RaspberryPi 3 B+ took XX minutes.  
 This also depends on your internet connection speed.  
