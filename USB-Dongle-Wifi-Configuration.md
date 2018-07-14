@@ -283,7 +283,7 @@ WorkingDirectory=/home/pi/
 ExecStart=/home/pi/hostapd_change_channel.sh
 User=pi
 Type=simple
-Restart=on-failure
+Restart=always
 TimeoutSec=100
 RestartSec=10
 
