@@ -238,7 +238,6 @@ Create a systemd service which checks the channels and restarts hostapd if neces
 `nano /home/pi/hostapd_change_channel.sh`
 ```
 #!/bin/bash
-sleep 30
 CONFIG_FILE=/etc/hostapd/hostapd.conf
 TARGET_KEY=channel
 
@@ -285,7 +284,7 @@ User=pi
 Type=simple
 Restart=always
 TimeoutSec=100
-RestartSec=120
+RestartSec=60
 
 [Install]
 WantedBy=multi-user.target
@@ -297,6 +296,9 @@ sudo systemctl daemon-reload
 sudo systemctl enable apchannelchange.service
 sudo systemctl start apchannelchange.service
 ```
+
+Now the script periodically checks the wifi channels every minute and even restarts the hotspot if the client wifi channel changes when the pi already was connected before.  
+(The wifi client is able to reconnect to changed wifi channels but the hotspot was not without this script.)
 
 
 ## Some of the sources
