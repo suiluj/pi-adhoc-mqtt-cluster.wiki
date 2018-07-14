@@ -91,3 +91,19 @@ sudo systemctl start sendtoalfred.service
 ```
 
 Now the script periodically send data to batman.
+
+## Get information
+
+Read alfred "topic" number 65:  
+```
+sudo alfred -r 65
+```
+
+Get batman-vis dot, json or jsondoc information
+```
+sudo batadv-vis
+
+sudo batadv-vis -f json
+
+sudo batadv-vis -f jsondoc
+```
