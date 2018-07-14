@@ -13,3 +13,72 @@ This procedure takes some time. Because of the `time` at the beginning of the co
 On my RaspberryPi Zero W it took about 7 minutes.  
 The RaspberryPi 3 B+ took XX minutes.  
 This also depends on your internet connection speed.  
+
+
+
+## Autostart alfred and batman-vis
+
+Add the following at the end of your batsetup script:  
+
+`nano /home/pi/batsetup-rpi.sh`
+```
+sleep
+alfred -i bat0 -m &
+sleep 10
+batadv-vis -i bat0 -s &
+
+```
+
+## Send data periodically
+
+Create a systemd service which sends data to alfred periodically:
+
+`nano /home/pi/sendtoalfred.sh`
+```
+#!/bin/bash
+
+# hostname at 65
+cat /etc/hostname | sudo alfred -s 65
+
+# vernemq node name at 66
+CONFIG_FILE=/home/pi/vernemq/_build/rpi32/rel/vernemq/etc/vernemq.conf
+TARGET_KEY=nodename
+
+VERNEMQNODENAME=$(cat $CONFIG_FILE | grep $TARGET_KEY | cut -d ' ' -f 3)
+echo "${VERNEMQNODENAME}" | sudo alfred -s 66
+
+
+```
+
+Make the script executable:  
+`chmod u+x /home/pi/sendtoalfred.sh`
+
+
+Create a systemd service which starts the script at startup:
+
+`sudo nano /etc/systemd/system/sendtoalfred.service`
+```
+[Unit]
+Description=Send data to batman alfred
+After=network.target
+
+[Service]
+WorkingDirectory=/home/pi/
+ExecStart=/home/pi/sendtoalfred.sh
+User=pi
+Type=simple
+Restart=always
+RestartSec=60
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Afterwards run the following commands:
+```
+sudo systemctl daemon-reload
+sudo systemctl enable sendtoalfred.service
+sudo systemctl start sendtoalfred.service
+```
+
+Now the script periodically send data to batman.
