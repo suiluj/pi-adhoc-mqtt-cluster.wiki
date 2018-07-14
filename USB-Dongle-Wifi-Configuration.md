@@ -231,6 +231,69 @@ SUBSYSTEM=="ieee80211", ACTION=="add|change", ATTR{macaddress}=="<macaddressofwl
 	RUN+="/bin/ip link set ap0 address <macaddressofwlan1butlastdigitoneuptobenotthesame>"
 ```
 
+## Automatically change the AP channel to the client channel
+
+Create a systemd service which checks the channels and restarts hostapd if necessary:
+
+`nano /home/pi/hostapd_change_channel.sh`
+```
+#!/bin/bash
+sleep 30
+CONFIG_FILE=/etc/hostapd/hostapd.conf
+TARGET_KEY=channel
+
+CURRENTCHANNEL=$(iwlist wlan1 channel | grep "Current" | grep -o '[0-9]*'| tail -n 1)
+CONFIGCHANNEL=$(cat $CONFIG_FILE | grep "channel" | grep -o '[0-9]*'| tail -n 1)
+# echo "${CHANNELLINE}"
+
+
+if [ -n "$CURRENTCHANNEL" ]
+then
+    if [ "$CURRENTCHANNEL" != "$CONFIGCHANNEL" ]
+    then
+        echo "Changing AP channel and restarting hostapd"
+        REPLACEMENT_VALUE=$CURRENTCHANNEL
+
+        sed -i "s/\($TARGET_KEY *= *\).*/\1$REPLACEMENT_VALUE/" $CONFIG_FILE
+
+        sudo systemctl restart hostapd.service
+    else
+        echo "AP and client channels are already the same"
+    fi
+else
+    echo "there is no current wifi client channel"
+fi
+
+```
+
+
+Create a systemd service which starts the script at startup:
+
+`sudo nano /etc/systemd/system/apchannelchange.service`
+```
+[Unit]
+Description=Change AP channel to client channel
+After=network.target
+
+[Service]
+WorkingDirectory=/home/pi/
+ExecStart=/home/pi/hostapd_change_channel.sh
+User=pi
+Type=simple
+Restart=on-failure
+TimeoutSec=100
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Afterwards run the following commands:
+```
+sudo systemctl daemon-reload
+sudo systemctl enable apchannelchange.service
+sudo systemctl start apchannelchange.service
+```
 
 
 ## Some of the sources
