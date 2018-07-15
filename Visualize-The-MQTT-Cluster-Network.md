@@ -107,3 +107,19 @@ sudo batadv-vis -f json
 
 sudo batadv-vis -f jsondoc
 ```
+
+## Use networkx python library
+
+### Install networkx with all plugins:
+```
+pip3 install networkx[all]
+pip3 install networkx
+pip3 install pygraphviz
+```
+
+## Use angular with d3.js
+
+```
+sudo npm update -g
+npm install -g @angular/cli
+```
