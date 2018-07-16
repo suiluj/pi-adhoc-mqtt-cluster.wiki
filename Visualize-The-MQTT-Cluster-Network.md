@@ -22,8 +22,8 @@ Add the following at the end of your batsetup script:
 
 `nano /home/pi/batsetup-rpi.sh`
 ```
-sleep
-alfred -i bat0 -m &
+sleep 10
+alfred -i bat0 -m -p 1 &
 sleep 10
 batadv-vis -i bat0 -s &
 
@@ -53,7 +53,7 @@ echo "${VERNEMQNODENAME}" | sudo alfred -s 66
 <!-- Other things to send:
 
 timestamp - so device a additional info when the last alfred message was sent
-
+macaddress - because alfred mac address not the same as batman-vis
 other... -->
 
 
@@ -123,3 +123,10 @@ pip3 install pygraphviz
 sudo npm update -g
 npm install -g @angular/cli
 ```
+
+eigentlich besser nicht als sudo:
+
+
+danach update von 5 weil 6 aktuell:
+
+ng update @angular/cli --migrate-only --from=5.0.1
