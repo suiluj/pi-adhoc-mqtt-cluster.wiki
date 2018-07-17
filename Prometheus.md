@@ -71,7 +71,7 @@ Note that as of Prometheus 2.0, the --web.enable-lifecycle command line flag m
 
 ## Further configuration tutorial in the making ;)
 
-## Some of the sources
+## Sources
 * [Prometheus - GETTING STARTED](https://prometheus.io/docs/prometheus/latest/getting_started/)
 * [VerneMQ Cluster Scrape Config](https://vernemq.com/docs/monitoring/prometheus.html)
 * [Reloading Prometheus’ Configuration](https://www.robustperception.io/reloading-prometheus-configuration/)

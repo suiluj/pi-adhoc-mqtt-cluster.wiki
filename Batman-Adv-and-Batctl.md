@@ -245,7 +245,7 @@ For internet access just share your internet connection:
     * `sudo avahi-autoipd bat0`
     * Kubernetes
 
-## Some of the sources
+## Sources
 **Important note:**  
 Some of following sources/tutorials work on older Raspbian versions and not on the new one due to some changes with the network commands and interfaces.  
 * [Really good configuration with dhcp gateway: github/nicholasvmoore/raspberrypi-mesh](https://github.com/nicholasvmoore/raspberrypi-mesh)

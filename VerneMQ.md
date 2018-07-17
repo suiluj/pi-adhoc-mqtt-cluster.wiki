@@ -87,7 +87,7 @@ or with `vernemq ping`
 
 ## Further configuration tutorial in the making ;)
 
-## Some of the sources
+## Sources
 * [For compiling erlang: Install the EMQ broker (also known as emqttd) on the Raspberry Pi (raspbian)](http://www.xappsoftware.com/wordpress/2017/02/28/install-the-emq-broker-also-known-as-emqttd-on-the-raspberry-pi-raspbian/)
 * [vernemq rpi32 branch of larshesel](https://github.com/erlio/vernemq/issues/89#issuecomment-374119333)
 * [VerneMQ Documentation](https://vernemq.com/docs/)

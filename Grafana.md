@@ -25,7 +25,7 @@ Grafana listens to port 3000
 |----------------|-------|
 | default passwd | admin |
 
-## Some of the sources
+## Sources
 **Important note:**  
 Some of following sources/tutorials work on older Raspbian versions and not on the new one due to some changes with the network commands and interfaces.  
 * [Install Grafana and influxdb on rpi](https://canox.net/2018/01/installation-von-grafana-influxdb-telegraf-auf-einem-raspberry-pi/)

@@ -31,7 +31,7 @@ pip3 install influxdb
 
 
 
-## Some of the sources
+## Sources
 **Important note:**  
 Some of following sources/tutorials work on older Raspbian versions and not on the new one due to some changes with the network commands and interfaces.  
 * [InfluxDB install docs](https://docs.influxdata.com/influxdb/v1.5/introduction/installation/)

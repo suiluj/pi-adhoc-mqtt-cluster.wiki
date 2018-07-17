@@ -1,35 +1,6 @@
-# Batman-Adv ALFRED and vis install
-
-I have created a script to install the newest version (at this time 2018.1) of alfred on a raspberrypi.
-
-Just run the following command:
-
-```
-time sh -c "$(curl -sSL https://raw.githubusercontent.com/suiluj/pi-adhoc-mqtt-cluster/master/install_scripts/batmanalfredinstall.txt)"
-```
-
-This procedure takes some time. Because of the `time` at the beginning of the command you get the execution time after it has finished.
-
-On my RaspberryPi Zero W it took about 7 minutes.  
-The RaspberryPi 3 B+ took XX minutes.  
-This also depends on your internet connection speed.  
 
 
-
-## Autostart alfred and batman-vis
-
-Add the following at the end of your batsetup script:  
-
-`nano /home/pi/batsetup-rpi.sh`
-```
-sleep 10
-alfred -i bat0 -m -p 1 &
-sleep 10
-batadv-vis -i bat0 -s &
-
-```
-
-## Send data periodically
+# Send data via alfred periodically
 
 Create a systemd service which sends data to alfred periodically:
 
@@ -55,8 +26,6 @@ echo "${VERNEMQNODENAME}" | sudo alfred -s 66
 timestamp - so device a additional info when the last alfred message was sent
 macaddress - because alfred mac address not the same as batman-vis
 other... -->
-
-
 
 
 Make the script executable:  
@@ -108,25 +77,14 @@ sudo batadv-vis -f json
 sudo batadv-vis -f jsondoc
 ```
 
-## Use networkx python library
+## Use dash by plotly
 
-### Install networkx with all plugins:
+### Install dash py plotly
 ```
 pip3 install networkx[all]
 pip3 install networkx
 pip3 install pygraphviz
 ```
 
-## Use angular with d3.js
-
-```
-sudo npm update -g
-npm install -g @angular/cli
-```
-
-eigentlich besser nicht als sudo:
-
-
-danach update von 5 weil 6 aktuell:
-
-ng update @angular/cli --migrate-only --from=5.0.1
+## Sources
+* [Dash documentation](https://dash.plot.ly/)
