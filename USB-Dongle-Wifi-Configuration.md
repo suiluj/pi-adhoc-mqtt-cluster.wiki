@@ -117,6 +117,12 @@ ip addr add 1.0.0.1/24 broadcast 1.0.0.255 dev bat0 # no duplicate IPs allowed w
 iptables -t nat -A POSTROUTING -o wlan1 -j MASQUERADE
 iptables -A FORWARD -i wlan1 -o bat0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
 iptables -A FORWARD -i bat0 -o wlan1 -j ACCEPT
+
+sleep 10
+alfred -i bat0 -m -p 1 &
+sleep 10
+batadv-vis -i bat0 -s &
+
 ```
 
 [Go back to the gateway tutorial (Link)](https://github.com/suiluj/pi-adhoc-mqtt-cluster/wiki/Batman-Adv-and-Batctl#option-3-batman-meshnode-with-internet-gateway)
@@ -205,6 +211,12 @@ iptables -A FORWARD -i bat0 -o wlan1 -j ACCEPT
 # additional This sets up routing between the hotspot network (ap0) and the internet wifi network (wlan1)
 iptables -A FORWARD -i wlan1 -o ap0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
 iptables -A FORWARD -i ap0 -o wlan1 -j ACCEPT
+
+sleep 10
+alfred -i bat0 -m -p 1 &
+sleep 10
+batadv-vis -i bat0 -s &
+
 ```
 
 `sudo nano /etc/hostapd/hostapd.conf`:

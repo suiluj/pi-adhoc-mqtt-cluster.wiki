@@ -1,6 +1,6 @@
 # Batman-Adv and Batctl Install and Configuration
 
-I have created a script to install the newest version (at this time 2018.1) of batman-adv and batctl on a raspberrypi.
+I have created a script to install the newest version (at this time 2018.1) of batman-adv, batctl, alfred and batman-vis on a raspberrypi.
 The script also installs some important packages for compiling the module.
 
 Just run the following command:
@@ -42,6 +42,12 @@ ip link set up dev wlan0
 ip link set up dev bat0
 
 batctl gw_mode client # optional if there is a gateway for internet in your network
+
+sleep 10
+alfred -i bat0 -m -p 1 &
+sleep 10
+batadv-vis -i bat0 -s &
+
 ```
 **Do not forget to replace the bracket terms! All nodes need to have the same network name and password.**
 
@@ -90,6 +96,12 @@ ip link set dev bat0 master mesh-bridge
 ip link set up dev eth0
 ip link set up dev bat0
 ip link set up dev mesh-bridge
+
+sleep 10
+alfred -i mesh-bridge -m -p 1 &
+sleep 10
+batadv-vis -i mesh-bridge -s &
+
 ```
 **Do not forget to replace the bracket terms! All nodes need to have the same network name and password.**
 
@@ -142,6 +154,12 @@ ip addr add 1.0.0.1/24 broadcast 1.0.0.255 dev bat0 # no duplicate IPs allowed w
 iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
 iptables -A FORWARD -i eth0 -o bat0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
 iptables -A FORWARD -i bat0 -o eth0 -j ACCEPT
+
+sleep 10
+alfred -i bat0 -m -p 1 &
+sleep 10
+batadv-vis -i bat0 -s &
+
 ```
 **Do not forget to replace the bracket terms! All nodes need to have the same network name and password.**
 
