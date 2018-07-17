@@ -81,9 +81,14 @@ sudo batadv-vis -f jsondoc
 
 ### Install dash py plotly
 ```
-pip3 install networkx[all]
-pip3 install networkx
-pip3 install pygraphviz
+pip3 install dash==0.21.1  # The core dash backend
+pip3 install dash-renderer==0.13.0  # The dash front-end
+pip3 install dash-html-components==0.11.0  # HTML components
+pip3 install dash-core-components==0.24.0  # Supercharged components
+pip3 install plotly --upgrade  # Plotly graphing library used in examples
+
+pip3 install visdcc # network graph plugin
+
 ```
 
 ## Sources
