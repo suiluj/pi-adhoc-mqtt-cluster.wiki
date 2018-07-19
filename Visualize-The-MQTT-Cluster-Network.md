@@ -18,6 +18,9 @@ TARGET_KEY=nodename
 VERNEMQNODENAME=$(cat $CONFIG_FILE | grep $TARGET_KEY | cut -d ' ' -f 3)
 echo "${VERNEMQNODENAME}" | sudo alfred -s 66
 
+# current milliseconds at 67
+echo $(($(date +%s%N)/1000000)) | sudo alfred -s 67
+
 
 ```
 
@@ -46,7 +49,7 @@ ExecStart=/home/pi/sendtoalfred.sh
 User=pi
 Type=simple
 Restart=always
-RestartSec=60
+RestartSec=1
 
 [Install]
 WantedBy=multi-user.target
