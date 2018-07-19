@@ -8,19 +8,22 @@ Create a systemd service which sends data to alfred periodically:
 ```
 #!/bin/bash
 
-# hostname at 65
-cat /etc/hostname | sudo alfred -s 65
+while true
+do 
+    # hostname at 65
+    cat /etc/hostname | sudo alfred -s 65
 
-# vernemq node name at 66
-CONFIG_FILE=/home/pi/vernemq/_build/rpi32/rel/vernemq/etc/vernemq.conf
-TARGET_KEY=nodename
+    # vernemq node name at 66
+    CONFIG_FILE=/home/pi/vernemq/_build/rpi32/rel/vernemq/etc/vernemq.conf
+    TARGET_KEY=nodename
 
-VERNEMQNODENAME=$(cat $CONFIG_FILE | grep $TARGET_KEY | cut -d ' ' -f 3)
-echo "${VERNEMQNODENAME}" | sudo alfred -s 66
+    VERNEMQNODENAME=$(cat $CONFIG_FILE | grep $TARGET_KEY | cut -d ' ' -f 3)
+    echo "${VERNEMQNODENAME}" | sudo alfred -s 66
 
-# current milliseconds at 67
-echo $(($(date +%s%N)/1000000)) | sudo alfred -s 67
-
+    # current milliseconds at 67
+    echo $(($(date +%s%N)/1000000)) | sudo alfred -s 67
+    sleep 1
+done
 
 ```
 
@@ -49,7 +52,7 @@ ExecStart=/home/pi/sendtoalfred.sh
 User=pi
 Type=simple
 Restart=always
-RestartSec=1
+RestartSec=10
 
 [Install]
 WantedBy=multi-user.target
