@@ -97,5 +97,40 @@ pip3 install visdcc # network graph plugin
 
 ```
 
+## Install redis for data sharing between dash and other python scripts
+
+```
+sudo apt-get update
+sudo apt-get install redis-server
+```
+
+```
+sudo nano /etc/redis/redis.conf
+```
+
+Comment the following in the config (lines 202 ff.):
+```
+# save 900 1
+# save 300 10
+# save 60 10000
+```
+
+Add the following in the config (line 538):
+```
+maxmemory 50mb
+```
+
+Reboot
+
+
+## Install redis libs
+```
+pip3 install redis
+pip3 install hiredis
+```
+
+
 ## Sources
 * [Dash documentation](https://dash.plot.ly/)
+* [Redis on a Raspberry Pi](https://github.com/cjus/hydra-cluster/wiki/Redis-on-a-Raspberry-Pi)
+* [Redis cli](https://redis.io/topics/rediscli)
