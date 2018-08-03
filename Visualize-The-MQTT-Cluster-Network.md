@@ -31,6 +31,8 @@ done
 
 timestamp - so device a additional info when the last alfred message was sent
 macaddress - because alfred mac address not the same as batman-vis
+check if vernemq is up vernemq ping (takes too long...) better as extra script perhaps
+
 other... -->
 
 
@@ -127,6 +129,7 @@ Reboot
 ```
 pip3 install redis
 pip3 install hiredis
+pip3 install pandas
 ```
 
 
