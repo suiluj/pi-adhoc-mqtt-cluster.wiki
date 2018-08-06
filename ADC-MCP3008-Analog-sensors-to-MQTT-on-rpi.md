@@ -37,6 +37,13 @@ http://www.takaitra.com/posts/492
 
 ### lm 335 to 92
 
+
+Resistor!  
+https://electronics.stackexchange.com/questions/1358/what-is-the-minimum-supply-voltage-for-an-lm335
+
+http://www.learningaboutelectronics.com/Articles/LM335-temperature-sensor-circuit.php
+
+
 http://www.ti.com/lit/ds/symlink/lm135a.pdf  
 http://www.ti.com/product/LM335#
 
