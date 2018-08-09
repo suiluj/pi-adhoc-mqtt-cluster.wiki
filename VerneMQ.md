@@ -65,8 +65,8 @@ ExecStop=/home/pi/vernemq/_build/rpi32/rel/vernemq/bin/vernemq stop
 User=pi
 Type=forking
 Restart=always
-TimeoutSec=120
-RestartSec=45
+TimeoutSec=240
+RestartSec=30
 LimitNOFILE=300000
 
 [Install]
