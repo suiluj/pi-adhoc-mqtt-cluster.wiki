@@ -133,6 +133,29 @@ pip3 install pandas
 ```
 
 
+## Install tmux for easy starting and developing
+```
+sudo apt-get update
+sudo apt-get install tmux -y
+
+```
+
+touch ~/tmux-dashall.sh
+chmod u+x tmux-dashall.sh
+nano tmux-dashall.sh
+```
+
+Content:
+
+```
+
+...
+
+```
+
+
+
+
 ## Sources
 * [Dash documentation](https://dash.plot.ly/)
 * [Redis on a Raspberry Pi](https://github.com/cjus/hydra-cluster/wiki/Redis-on-a-Raspberry-Pi)

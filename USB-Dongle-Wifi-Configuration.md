@@ -110,6 +110,13 @@ ip link set up dev bat0
 
 batctl gw_mode server
 
+# set bat0 mac address as wlan0 mac address plus one
+ip link set bat0 address b8:27:eb:77:3d:38
+
+# set IPv6 link-local adress
+# help link: https://ben.akrin.com/?p=1347
+ip -6 addr add fe80::ba27:ebff:fe77:3d38/64 dev bat0
+
 # Set Gateway IP
 ip addr add 1.0.0.1/24 broadcast 1.0.0.255 dev bat0 # no duplicate IPs allowed when having multiple gateways
 
