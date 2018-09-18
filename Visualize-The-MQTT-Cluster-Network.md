@@ -134,12 +134,16 @@ pip3 install pandas
 
 
 ## Install tmux for easy starting and developing
+
 ```
 sudo apt-get update
 sudo apt-get install tmux -y
-
 ```
 
+side by side view scripted tutorial:  
+[Youtube Video](https://youtu.be/QhLSMdHEal0)  
+
+```
 touch ~/tmux-dashall.sh
 chmod u+x tmux-dashall.sh
 nano tmux-dashall.sh
@@ -148,9 +152,7 @@ nano tmux-dashall.sh
 Content:
 
 ```
-
-...
-
+... still writing
 ```
 
 
