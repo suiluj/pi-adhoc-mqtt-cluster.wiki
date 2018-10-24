@@ -61,6 +61,36 @@ Add this line (perhaps you have to change the path because of the newer version)
 @reboot /home/pi/prometheus-2.2.1.linux-armv7/prometheus --storage.tsdb.retention=1d --web.enable-lifecycle --config.file=/home/pi/prometheus-2.2.1.linux-armv7/prometheus.yml >/dev/null 2>&1
 ```
 
+
+## Autostart with systemctl
+
+`sudo nano /etc/systemd/system/prometheus.service`
+```
+[Unit]
+Description=Runner for Prometheus
+After=network.target
+
+[Service]
+WorkingDirectory=/home/pi/vernemq/_build/rpi32/rel/vernemq/bin/
+ExecStart=/home/pi/prometheus-2.2.1.linux-armv7/prometheus --storage.tsdb.retention=1d --web.enable-lifecycle --config.file=/home/pi/prometheus-2.2.1.linux-armv7/prometheus.yml
+User=pi
+Type=forking
+Restart=always
+TimeoutSec=240
+RestartSec=30
+LimitNOFILE=300000
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Afterwards run the following commands:
+```
+sudo systemctl daemon-reload
+sudo systemctl enable prometheus.service
+sudo systemctl start prometheus.service
+```
+
 ## Reload config without complete restart
 
 ```
