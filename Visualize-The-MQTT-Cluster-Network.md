@@ -143,18 +143,76 @@ sudo apt-get install tmux -y
 side by side view scripted tutorial:  
 [Youtube Video](https://youtu.be/QhLSMdHEal0)  
 
-```
-touch ~/tmux-dashall.sh
-chmod u+x tmux-dashall.sh
-nano tmux-dashall.sh
-```
 
-Content:
+in /home/pi
+
+
+`nano ~/tmux.conf`  
 
 ```
-... still writing
+set -g history-limit 1000
+set -g status-interval 1
+set -g status-left '#H#[default]'
+set -g status-right '#(cut -d ” ” -f 1-4 /proc/loadavg)#[default] #%Y-%m-%d %H:%M:%S#[default]'
+setw -g monitor-activity on
+set -g visual-activity on
 ```
 
+
+`nano tmux-start-all.sh`
+
+
+```
+#!/bin/bash
+SESSION=main
+tmux="tmux -2 -f tmux.conf"
+
+# if the session is already running, just attach to it.
+$tmux has-session -t $SESSION
+if [ $? -eq 0 ]; then
+       echo "Session $SESSION already exists. Attaching."
+       sleep 1
+       $tmux attach -t $SESSION
+       exit 0;
+fi
+
+# create a new session, named $SESSION, and detach from it
+$tmux new-session -d -s $SESSION
+$tmux new-window    -t $SESSION:0 
+$tmux send-keys 'cd /home/pi/vscode_scripts/dash' C-m
+$tmux send-keys './app.py' C-m
+$tmux split-window  -h -t $SESSION:0
+$tmux send-keys 'cd /home/pi/vscode_scripts/mqtt' C-m
+$tmux send-keys 'python3 mqttinfoscraper.py' C-m
+$tmux split-window  -h -t $SESSION:0
+$tmux send-keys 'cd /home/pi/vscode_scripts/mqtt; python3 mqttdatatoinfluxdb.py' C-m
+$tmux new-window    -t $SESSION:1 
+$tmux new-window    -t $SESSION:2  
+$tmux new-window    -t $SESSION:3  
+$tmux split-window  -h -t $SESSION:3
+$tmux new-window    -t $SESSION:4
+$tmux select-window -t $SESSION:0
+$tmux attach -t $SESSION
+```
+
+then in terminal:
+
+```
+#make executeable
+chmod u+x tmux-start-all.sh
+
+#start
+./tmux-start-all.sh
+```
+
+
+Other commands:
+
+C-b , d (detach)
+
+tmux a -t main (attach main)
+
+tmux kill-server
 
 
 
