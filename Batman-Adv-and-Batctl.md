@@ -3,6 +3,8 @@
 I have created a script to install the newest version (at this time 2018.1) of batman-adv, batctl, alfred and batman-vis on a raspberrypi.
 The script also installs some important packages for compiling the module.
 
+**Hint: Last time i tried a clean install it did not work for some reason. So perhaps you should try a newer version of the software. Follow the links an use newer ones instead of 2018.1**
+
 Just run the following command:
 
 ```
